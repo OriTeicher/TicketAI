@@ -1,1 +1,2 @@
-# Git Setup
+# TicketAI
+Angular AI task manager 
