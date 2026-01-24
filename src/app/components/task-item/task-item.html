@@ -1,0 +1,18 @@
+<div class="task-item" (click)="onToggleTask()">
+  <div class="task-checkbox">
+    @if (task().isCompleted) {
+      <mat-icon class="checkbox-icon">check_circle</mat-icon>
+    } @else {
+      <mat-icon class="checkbox-icon">radio_button_unchecked</mat-icon>
+    }
+  </div>
+
+  <div [class.completed]="task().isCompleted" class="task-content">
+    <h3 class="task-title">{{ task().title }}</h3>
+    <p class="task-description">{{ task().description }}</p>
+  </div>
+
+  <button class="delete-btn" (click)="onRemoveTask($event)" aria-label="Delete task">
+    <mat-icon>delete</mat-icon>
+  </button>
+</div>

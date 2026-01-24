@@ -1,0 +1,40 @@
+<div class="dialog-header">
+  <h2>Create New Task</h2>
+</div>
+
+<form [formGroup]="taskForm" class="task-form">
+  <div class="form-field">
+    <label for="title">Title</label>
+    <input
+      id="title"
+      type="text"
+      formControlName="title"
+      placeholder="Enter task title"
+      required
+    />
+    @if (taskForm.get('title')?.hasError('required') && taskForm.get('title')?.touched) {
+      <span class="error">Title is required</span>
+    }
+  </div>
+
+  <div class="form-field">
+    <label for="description">Description</label>
+    <textarea
+      id="description"
+      formControlName="description"
+      placeholder="Enter task description"
+      rows="4"
+    ></textarea>
+  </div>
+</form>
+
+<div class="dialog-actions">
+  <button class="cancel-btn" (click)="onCancel()">Cancel</button>
+  <button
+    class="create-btn"
+    (click)="onSubmit()"
+    [disabled]="taskForm.invalid"
+  >
+    Create
+  </button>
+</div>

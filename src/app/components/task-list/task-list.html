@@ -1,0 +1,15 @@
+<div class="task-list-container">
+    <div class="task-list">
+        @for (task of tasks(); track task.id) {
+            <app-task-item
+                [task]="task"
+                (taskToggled)="onTaskToggle($event)"
+                (taskDeleted)="onTaskDelete($event)"
+            />
+        }
+    </div>
+
+    <button mat-fab color="primary" class="fab-button" (click)="openCreateDialog()" aria-label="Add task">
+        <mat-icon>add</mat-icon>
+    </button>
+</div>
