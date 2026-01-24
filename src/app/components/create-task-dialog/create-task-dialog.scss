@@ -11,7 +11,7 @@
   gap: 8px;
 
   label {
-    font-size: 14px;
+    font-size: 0.8rem;
     font-weight: 500;
     color: var(--color-text);
   }
@@ -50,9 +50,9 @@
   }
 
   .error {
+    padding-bottom: 5px;
     font-size: 12px;
     color: var(--color-danger);
-    transition: opacity var(--transition-fast);
   }
 }
 
