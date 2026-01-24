@@ -1,0 +1,14 @@
+{
+  "extends": "stylelint-config-standard-scss",
+  "rules": {
+    "selector-class-pattern": null,
+    "scss/at-rule-no-unknown": null
+  },
+  "ignoreFiles": [
+    "**/*.html",
+    "**/*.ts",
+    "**/*.js",
+    "node_modules/**/*",
+    "dist/**/*"
+  ]
+}
