@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { TaskItem } from '../task-item/task-item';
 import { TaskService } from '../../services/task';
 import { CreateTaskDialog } from '../create-task-dialog/create-task-dialog';
+import { Task } from '../../models/task.model';
 
 @Component({
   selector: 'app-task-list',
@@ -27,6 +28,22 @@ export class TaskList {
     this.taskService.deleteTask(taskId);
   }
 
+  onTaskEdit(task: Task) {
+    const dialogRef = this.dialog.open(CreateTaskDialog, {
+      backdropClass: 'dialog-backdrop',
+      data: task
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.taskService.updateTask(task.id, {
+          title: result.title,
+          description: result.description || ''
+        });
+      }
+    });
+  }
+
   openCreateDialog() {
     const dialogRef = this.dialog.open(CreateTaskDialog, {
       backdropClass: 'dialog-backdrop'
@@ -35,10 +52,8 @@ export class TaskList {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         this.taskService.addTask({
-          id: this.taskService.getNextId(),
           title: result.title,
-          description: result.description || '',
-          isCompleted: false
+          description: result.description || ''
         });
       }
     });

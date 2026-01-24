@@ -14,6 +14,7 @@ export class TaskItem {
 
   taskToggled = output<number>();
   taskDeleted = output<number>();
+  taskEdited = output<Task>();
 
   onToggleTask() {
     this.taskToggled.emit(this.task().id);
@@ -22,5 +23,10 @@ export class TaskItem {
   onRemoveTask(event: MouseEvent) {
     event.stopPropagation();
     this.taskDeleted.emit(this.task().id);
+  }
+
+  onEditTask(event: MouseEvent) {
+    event.stopPropagation();
+    this.taskEdited.emit(this.task());
   }
 }
