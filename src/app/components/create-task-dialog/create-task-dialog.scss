@@ -11,7 +11,7 @@
   gap: 8px;
 
   label {
-    font-size: 14px;
+    font-size: 0.8rem;
     font-weight: 500;
     color: var(--color-text);
   }
@@ -26,7 +26,7 @@
     color: var(--color-text);
     font-family: inherit;
     transition: all var(--transition-fast);
-
+    resize: none;
     &::placeholder {
       color: var(--color-text-muted);
     }
@@ -46,9 +46,11 @@
   textarea {
     resize: vertical;
     min-height: 100px;
+    resize: none;
   }
 
   .error {
+    padding-bottom: 5px;
     font-size: 12px;
     color: var(--color-danger);
   }

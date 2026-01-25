@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { Task } from '../../models/task.model';
 
 @Component({
   selector: 'app-create-task-dialog',
@@ -14,10 +15,13 @@ import { MatDialogRef } from '@angular/material/dialog';
 export class CreateTaskDialog {
   private fb = inject(FormBuilder);
   private dialogRef = inject(MatDialogRef<CreateTaskDialog>);
+  protected data = inject<Task | null>(MAT_DIALOG_DATA, { optional: true });
+
+  protected isEditMode = !!this.data;
 
   taskForm = this.fb.group({
-    title: ['', Validators.required],
-    description: ['']
+    title: [this.data?.title || '', Validators.required],
+    description: [this.data?.description || '']
   });
 
   onSubmit() {

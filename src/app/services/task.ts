@@ -1,39 +1,78 @@
-import { Injectable, signal } from '@angular/core';
-import { Task } from '../models/task.model';
-import { MOCK_TASKS } from '../data/mock-tasks';
+import { Injectable, signal, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Task, CreateTaskDto, UpdateTaskDto, ApiResponse } from '../models/task.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TaskService {
-  private tasksSignal = signal<Task[]>(MOCK_TASKS);
+  private http = inject(HttpClient);
+  private apiUrl = `${environment.apiUrl}/tasks`;
 
+  private tasksSignal = signal<Task[]>([]);
   readonly tasks = this.tasksSignal.asReadonly();
 
-  toggleTask(taskId: number): void {
-    this.tasksSignal.update(tasks =>
-      tasks.map(task =>
-        task.id === taskId
-          ? { ...task, isCompleted: !task.isCompleted }
-          : task
-      )
-    );
+  constructor() {
+    this.loadTasks();
   }
 
-  addTask(task: Task): void {
-    this.tasksSignal.update(tasks => [...tasks, task]);
+  loadTasks(): void {
+    this.http.get<ApiResponse<Task[]>>(this.apiUrl).subscribe({
+      next: (response) => {
+        this.tasksSignal.set(response.data);
+      },
+      error: (error) => {
+        console.error('Error loading tasks:', error);
+      },
+    });
+  }
+
+  addTask(dto: CreateTaskDto): void {
+    this.http.post<ApiResponse<Task>>(this.apiUrl, dto).subscribe({
+      next: (response) => {
+        this.tasksSignal.update((tasks) => [...tasks, response.data]);
+      },
+      error: (error) => {
+        console.error('Error creating task:', error);
+      },
+    });
+  }
+
+  updateTask(taskId: number, dto: UpdateTaskDto): void {
+    this.http.put<ApiResponse<Task>>(`${this.apiUrl}/${taskId}`, dto).subscribe({
+      next: (response) => {
+        this.tasksSignal.update((tasks) =>
+          tasks.map((task) => (task.id === taskId ? response.data : task))
+        );
+      },
+      error: (error) => {
+        console.error('Error updating task:', error);
+      },
+    });
   }
 
   deleteTask(taskId: number): void {
-    this.tasksSignal.update(tasks =>
-      tasks.filter(task => task.id !== taskId)
-    );
+    this.http.delete(`${this.apiUrl}/${taskId}`).subscribe({
+      next: () => {
+        this.tasksSignal.update((tasks) => tasks.filter((task) => task.id !== taskId));
+      },
+      error: (error) => {
+        console.error('Error deleting task:', error);
+      },
+    });
   }
 
-  getNextId(): number {
-    const currentTasks = this.tasksSignal();
-    return currentTasks.length > 0
-      ? Math.max(...currentTasks.map(t => t.id)) + 1
-      : 1;
+  toggleTask(taskId: number): void {
+    this.http.patch<ApiResponse<Task>>(`${this.apiUrl}/${taskId}/toggle`, {}).subscribe({
+      next: (response) => {
+        this.tasksSignal.update((tasks) =>
+          tasks.map((task) => (task.id === taskId ? response.data : task))
+        );
+      },
+      error: (error) => {
+        console.error('Error toggling task:', error);
+      },
+    });
   }
 }
